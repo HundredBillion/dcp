@@ -116,8 +116,10 @@ for free.
    capabilities a producer advertises and a consumer requests.
 2. **Provenance is never optional.** A consumer must always be able to tell
    `observed` from `predicted` from `authored`.
-3. **Data lives with the code.** `refs/dcp/<sha>` is pushed and fetched like
-   any ref. No server is needed to read it.
+3. **Data lives with the code.** It is kept in a DCP store beside the
+   repository (`.git/dcp`), so it never clutters the repository's refs or
+   history, and is pushed to and fetched from the same remote under
+   `refs/dcp/*`. No server is needed to read it.
 4. **Storage format ≠ wire format.** The stored format is compact, indexed by
    file and line, and stable. The wire protocol is for live sessions.
 5. **Easy to implement.** If a tracer takes more than a weekend to get to
